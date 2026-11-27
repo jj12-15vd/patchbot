@@ -123,6 +123,17 @@ patchbot scan --format json --timeout 60s . > report.json
 
 For scan reports, stdout contains only the requested report; command diagnostics go to stderr. Invalid command syntax produces diagnostics rather than a scan report. See the [JSON contract](docs/json-contract.md) for report fields.
 
+### View a report in the browser
+
+The `web/` directory contains a React report viewer. It reads a saved JSON report locally in the browser and uploads nothing.
+
+```sh
+make web-setup
+make web-dev        # open the printed localhost URL, then choose report.json
+```
+
+The viewer shows scan status and coverage, grouped warnings with explanations, and filterable findings with readable dependency chains. **Compare two reports** shows new, remaining and resolved findings. A finding missing from a newer scan whose vulnerability lookup was incomplete is shown as "cannot confirm resolved", never as resolved. `make web-build` writes a static build to `web/dist/`; `make web-test` runs its tests. Sample reports are in `web/fixtures/`.
+
 ### Set the scan deadline
 
 | Option | Default | Purpose |

@@ -1,4 +1,4 @@
-.PHONY: setup build install test demo
+.PHONY: setup build install test demo web-setup web-dev web-build web-test
 
 PREFIX ?= $(HOME)/.local
 
@@ -26,3 +26,16 @@ demo:
 	mkdir -p dist
 	go build -o dist/demo ./cmd/demo
 	./dist/demo; code=$$?; test $$code -eq 1
+
+# Browser report viewer; reads saved JSON reports locally.
+web-setup:
+	npm ci --prefix web --ignore-scripts --no-audit --no-fund
+
+web-dev:
+	npm run dev --prefix web
+
+web-build:
+	npm run build --prefix web
+
+web-test:
+	npm test --prefix web

@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { packageIndex, readableChain, fixedVersions } from './chain';
+import { compareReports } from './compare';
+import { parseReport, safeUrl } from './load';
+import type { Report } from './types';
+import { groupWarnings } from './warnings';
+
+const fixture = (name: string) => readFileSync(new URL(`../fixtures/${name}.json`, import.meta.url), 'utf8');
+const load = (name: string): Report => {
+  const r = parseReport(fixture(name));
+  if (!('report' in r)) throw new Error(r.error);
+  return r.report;
+};
+
+describe('parseReport', () => {
+  it('accepts demo fixtures', () => {
+    expect(load('demo').findings).toHaveLength(5);
+  });
+  it('rejects invalid JSON, wrong schema and missing fields', () => {
+    expect(parseReport('{')).toHaveProperty('error');
+    expect(parseReport('null')).toHaveProperty('error');
+    expect(parseReport(JSON.stringify({ ...load('demo'), schema_version: 2 }))).toHaveProperty('error');
+    expect(parseReport(JSON.stringify({ schema_version: 1 }))).toHaveProperty('error');
+  });
+  it('only allows http(s) links', () => {
+    expect(safeUrl('javascript:alert(1)')).toBeUndefined();
+    expect(safeUrl('https://osv.dev/x')).toBe('https://osv.dev/x');
+  });
+});
+
+describe('chain', () => {
+  it('renders locations as names and falls back to raw locations', () => {
+    const r = load('demo');
+    const idx = packageIndex(r);
+    expect(readableChain(['.', 'node_modules/@demo/scoped'], idx)).toBe('your project → @demo/scoped@1.0.0');
+    expect(readableChain(['.', 'node_modules/missing'], idx)).toBe('your project → node_modules/missing');
+    expect(readableChain(null, idx)).toBe('');
+  });
+  it('collects fixed versions', () => {
+    const parser = load('demo').findings!.find((f) => f.advisory.id === 'DEMO-PARSER-1')!;
+    expect(fixedVersions(parser)).toEqual(['1.0.1']);
+  });
+});
+
+describe('groupWarnings', () => {
+  it('groups by stage and code, keeping unknown codes', () => {
+    const g = groupWarnings([
+      { stage: 'vulnerabilities', code: 'OSV_LOOKUP', message: 'a' },
+      { stage: 'vulnerabilities', code: 'OSV_LOOKUP', message: 'b' },
+      { stage: 'source', code: 'NEW_CODE', message: 'c' },
+    ]);
+    expect(g).toHaveLength(2);
+    expect(g[0].messages).toEqual(['a', 'b']);
+    expect(g[0].explanation).toBeTruthy();
+    expect(g[1].explanation).toBeUndefined();
+    expect(groupWarnings(null)).toEqual([]);
+  });
+});
+
+describe('compareReports', () => {
+  const demo = load('demo');
+  const later = (r: Report, findings: Report['findings']): Report => ({ ...r, scanned_at: '2999-01-01T00:00:00Z', findings });
+
+  it('classifies new, remaining and resolved after a complete scan', () => {
+    const [first, ...rest] = demo.findings!;
+    const extra = { ...first, advisory: { ...first.advisory, id: 'DEMO-NEW' } };
+    const c = compareReports(demo, later(demo, [...rest, extra]));
+    expect(c.resolved.map((f) => f.advisory.id)).toEqual([first.advisory.id]);
+    expect(c.remaining).toHaveLength(rest.length);
+    expect(c.added.map((f) => f.advisory.id)).toEqual(['DEMO-NEW']);
+    expect(c.unconfirmed).toEqual([]);
+    expect(c.notes).toEqual([]);
+  });
+  it('never calls a finding resolved when the newer lookup failed', () => {
+    const c = compareReports(demo, later(load('outage'), load('outage').findings));
+    expect(c.resolved).toEqual([]);
+    expect(c.unconfirmed).toHaveLength(5);
+    expect(c.notes.join()).toMatch(/cannot be confirmed/);
+  });
+  it('notes different targets and reversed order', () => {
+    const c = compareReports({ ...demo, scanned_at: '2999-01-01T00:00:00Z' }, { ...demo, target: 'other' });
+    expect(c.notes).toHaveLength(2);
+  });
+});
