@@ -36,7 +36,8 @@ test('every image has non-empty alt text', () => {
 });
 
 test('viewer links share one origin and include the sample link', () => {
-  const viewer = attrs(html(), 'href').filter((u) => u.includes('?sample') || /data-viewer/.test(u));
+  assert.ok(!html().includes('VIEWER_URL'), 'viewer URL placeholder still in the page');
+  const viewer = attrs(html(), 'href').filter((u) => u.includes('?sample'));
   const all = [...html().matchAll(/<a\b[^>]*data-viewer[^>]*href="([^"]+)"|<a\b[^>]*href="([^"]+)"[^>]*data-viewer/g)].map((m) => m[1] ?? m[2]);
   assert.ok(viewer.some((u) => u.endsWith('/?sample')), 'missing <viewer>/?sample link');
   assert.ok(all.length >= 2, 'mark viewer links with data-viewer');
