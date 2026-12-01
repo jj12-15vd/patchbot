@@ -7,6 +7,7 @@
   <meta name="description" content="PatchBot scans your npm project's installed dependencies for known vulnerabilities and explains each finding: how the package got in, whether your code imports it, and why it is ranked where it is. Runs locally.">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="style.css">
+  <script src="contact.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -238,6 +239,7 @@ patchbot scan --format json . > report.json</pre>
           <textarea id="f-message" name="message" rows="5" required></textarea>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn primary" type="submit">Send message</button>
+          <p id="contact-status" class="status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
