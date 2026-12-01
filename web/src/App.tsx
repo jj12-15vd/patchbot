@@ -4,6 +4,7 @@ import { Findings } from './components/Findings';
 import { StatusBanner } from './components/StatusBanner';
 import { Warnings } from './components/Warnings';
 import { parseReport } from './load';
+import { sampleReport, wantsSample } from './sample';
 import type { Report } from './types';
 
 // Reports are read in the browser only; nothing is uploaded.
@@ -26,9 +27,12 @@ function ReportInput({ label, onLoad }: { label: string; onLoad: (r: Report | nu
   );
 }
 
-export default function App() {
+export default function App({ search = window.location.search }: { search?: string }) {
   const [view, setView] = useState<'report' | 'compare'>('report');
-  const [report, setReport] = useState<Report | null>(null);
+  const [isSample, setIsSample] = useState(() => wantsSample(search));
+  const [report, setReport] = useState<Report | null>(() => (isSample ? sampleReport() : null));
+  const loadFile = (r: Report | null) => { setIsSample(false); setReport(r); };
+  const loadSample = () => { setIsSample(true); setReport(sampleReport()); };
   const [older, setOlder] = useState<Report | null>(null);
   const [newer, setNewer] = useState<Report | null>(null);
 
@@ -44,9 +48,11 @@ export default function App() {
       </header>
       {view === 'report' ? (
         <>
-          <ReportInput label="Report" onLoad={setReport} />
+          <ReportInput label="Report" onLoad={loadFile} />
+          <button onClick={loadSample}>Load sample report</button>
           {report && (
             <>
+              {isSample && <p className="banner banner-warn">Sample report with fictional packages and advisories. Run patchbot on your project for real results.</p>}
               <StatusBanner report={report} />
               <Warnings errors={report.errors} warnings={report.analysis.warnings} />
               <Findings report={report} />

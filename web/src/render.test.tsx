@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
+import App from './App';
 import { Compare } from './components/Compare';
 import { Findings } from './components/Findings';
 import { StatusBanner } from './components/StatusBanner';
@@ -28,4 +29,16 @@ it('shows cannot-confirm, never resolved, when comparing against an outage', () 
   const html = renderToStaticMarkup(<Compare older={load('demo')} newer={load('outage')} />);
   expect(html).toContain('Cannot confirm resolved (5)');
   expect(html).toContain('Resolved: 0');
+});
+
+it('opens the labelled sample from ?sample', () => {
+  const html = renderToStaticMarkup(<App search="?sample" />);
+  expect(html).toContain('Sample report with fictional packages');
+  expect(html).toContain('Manual review (1)');
+});
+
+it('shows the sample button and no report by default', () => {
+  const html = renderToStaticMarkup(<App search="" />);
+  expect(html).toContain('Load sample report');
+  expect(html).not.toContain('Sample report with fictional packages');
 });

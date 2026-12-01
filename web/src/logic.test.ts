@@ -4,6 +4,7 @@ import { packageIndex, readableChain, fixedVersions } from './chain';
 import { compareReports } from './compare';
 import { parseReport, safeUrl } from './load';
 import type { Report } from './types';
+import { sampleReport, wantsSample } from './sample';
 import { groupWarnings } from './warnings';
 
 const fixture = (name: string) => readFileSync(new URL(`../fixtures/${name}.json`, import.meta.url), 'utf8');
@@ -81,5 +82,19 @@ describe('compareReports', () => {
   it('notes different targets and reversed order', () => {
     const c = compareReports({ ...demo, scanned_at: '2999-01-01T00:00:00Z' }, { ...demo, target: 'other' });
     expect(c.notes).toHaveLength(2);
+  });
+});
+
+describe('sample report', () => {
+  it('loads the bundled sample through parseReport', () => {
+    const r = sampleReport();
+    expect(r.status).toBe('complete');
+    expect(r.findings?.length).toBe(5);
+  });
+  it('detects the sample query', () => {
+    expect(wantsSample('?sample')).toBe(true);
+    expect(wantsSample('?sample=1')).toBe(true);
+    expect(wantsSample('')).toBe(false);
+    expect(wantsSample('?other=1')).toBe(false);
   });
 });
