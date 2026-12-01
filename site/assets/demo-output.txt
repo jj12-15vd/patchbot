@@ -1,0 +1,88 @@
+PatchBot — complete
+Target: /private/var/folders/sl/pwzb6cc54tl271z61bcy9dlc0000gn/T/patchbot demo 2370692653
+Inventory: installed npm dependencies
+Rules: prototype-v1
+Coverage: 7 packages, 7 queried versions, 2 source files; 0 failed lookups, 0 unqueryable packages, 0 extraneous packages
+  dependencies: complete
+  source: complete
+  vulnerabilities: complete
+
+[manual_review] @demo/scoped@1.0.0 — DEMO-UNKNOWN
+  Advisory severity: unknown
+  Summary: Fictional demonstration advisory; not a real vulnerability.
+  Installed at: node_modules/@demo/scoped
+  Dependency path: . -> node_modules/@demo/scoped
+  Context: direct=true production=true development=false optional=false peer=false unknown=false
+  Import evidence: detected
+  Affected-function reachability: unknown
+    src/server.ts:2 (import, type-only=false)
+  Reason: Severity is missing or unsupported; manual review is required.
+  Reason: A production dependency path and a static runtime import were detected; review first within its severity band.
+  Rules: SEVERITY_UNKNOWN, PRODUCTION_IMPORT
+  Fix information: no fixed boundary supplied for this npm package.
+  Limitation: An import does not prove that affected code executes; missing imports do not prove safety.
+  Limitation: Source analysis covers application files only, not execution inside dependencies.
+
+[high] demo-parser@1.0.0 — DEMO-PARSER-1
+  Advisory severity: high
+  Summary: Fictional demonstration advisory; not a real vulnerability.
+  Installed at: node_modules/demo-parser
+  Dependency path: . -> node_modules/demo-parser
+  Context: direct=true production=true development=false optional=false peer=false unknown=false
+  Import evidence: detected
+  Affected-function reachability: unknown
+    src/server.ts:1 (import, type-only=false)
+  Reason: High or critical advisory severity requires high review priority, including development tooling.
+  Reason: A production dependency path and a static runtime import were detected; review first within its severity band.
+  Rules: SEVERITY_HIGH, PRODUCTION_IMPORT
+  Advisory fixed boundary (SEMVER): 1.0.1; review compatibility before upgrading
+  Limitation: An import does not prove that affected code executes; missing imports do not prove safety.
+  Limitation: Source analysis covers application files only, not execution inside dependencies.
+
+[high] demo-parser@2.0.0 — DEMO-PARSER-2
+  Advisory severity: high
+  Summary: Fictional demonstration advisory; not a real vulnerability.
+  Installed at: node_modules/demo-parent/node_modules/demo-parser
+  Dependency path: . -> node_modules/demo-parent -> node_modules/demo-parent/node_modules/demo-parser
+  Context: direct=false production=true development=false optional=false peer=false unknown=false
+  Import evidence: not_detected_in_scanned_files
+  Affected-function reachability: unknown
+  Reason: High or critical advisory severity requires high review priority, including development tooling.
+  Reason: A production dependency path exists; affected-function execution remains unknown.
+  Reason: This is a transitive dependency; a missing direct import does not rule out use by its parent package.
+  Rules: SEVERITY_HIGH, PRODUCTION_PATH
+  Advisory fixed boundary (SEMVER): 2.0.1; review compatibility before upgrading
+  Limitation: An import does not prove that affected code executes; missing imports do not prove safety.
+  Limitation: Source analysis covers application files only, not execution inside dependencies.
+
+[high] demo-build-tool@1.0.0 — DEMO-BUILD
+  Advisory severity: high
+  Summary: Fictional demonstration advisory; not a real vulnerability.
+  Installed at: node_modules/demo-build-tool
+  Dependency path: . -> node_modules/demo-build-tool
+  Context: direct=true production=false development=true optional=false peer=false unknown=false
+  Import evidence: detected
+  Affected-function reachability: unknown
+    src/build.js:1 (require, type-only=false)
+  Reason: High or critical advisory severity requires high review priority, including development tooling.
+  Reason: Dependency paths are development-only; build and CI exposure still need review.
+  Rules: SEVERITY_HIGH, DEVELOPMENT_PATH
+  Fix information: no fixed boundary supplied for this npm package.
+  Limitation: An import does not prove that affected code executes; missing imports do not prove safety.
+  Limitation: Source analysis covers application files only, not execution inside dependencies.
+
+[review] demo-shared@1.0.0 — DEMO-SHARED
+  Advisory severity: medium
+  Summary: Fictional demonstration advisory; not a real vulnerability.
+  Installed at: node_modules/demo-shared
+  Dependency path: . -> node_modules/demo-build-tool -> node_modules/demo-shared
+  Context: direct=false production=true development=true optional=false peer=false unknown=false
+  Import evidence: not_detected_in_scanned_files
+  Affected-function reachability: unknown
+  Reason: Known advisory severity places this finding in the review queue.
+  Reason: A production dependency path exists; affected-function execution remains unknown.
+  Reason: This is a transitive dependency; a missing direct import does not rule out use by its parent package.
+  Rules: SEVERITY_REVIEW, PRODUCTION_PATH
+  Fix information: no fixed boundary supplied for this npm package.
+  Limitation: An import does not prove that affected code executes; missing imports do not prove safety.
+  Limitation: Source analysis covers application files only, not execution inside dependencies.
