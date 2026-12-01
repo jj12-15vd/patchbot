@@ -1,4 +1,4 @@
-.PHONY: setup build install test demo web-setup web-dev web-build web-test
+.PHONY: setup build install test demo web-setup web-dev web-build web-test site-test
 
 PREFIX ?= $(HOME)/.local
 
@@ -39,3 +39,7 @@ web-build:
 
 web-test:
 	npm test --prefix web
+
+# Static landing page checks (links, images, contact form); no dependencies.
+site-test:
+	node --test scripts/check-site.test.mjs

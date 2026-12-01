@@ -14,6 +14,7 @@ make install        # build, then install into ~/.local (PREFIX=... to change)
 make demo           # builds ./cmd/demo; exit 1 (findings) is treated as success
 make web-setup      # npm ci for web/
 make web-dev | web-build | web-test
+make site-test      # static checks for the landing page in site/ (links, images, contact form)
 ```
 
 Single tests:
@@ -41,6 +42,8 @@ The scanner is a pipeline split across two runtimes. The Go CLI owns control flo
 Shared types are in `internal/model`. The wire format is documented in `docs/json-contract.md`, and the Go field definitions are authoritative for it.
 
 The `web/` report viewer is independent. It is a Vite and React app that reads saved JSON reports in the browser and shares no code with the Go module. Its sample reports in `web/fixtures/` are read only by its own tests. `cmd/demo` uses separate fictional packages (`analyzer/test/fixture.mjs`) and a mock OSV server (`internal/demo`). Keep the JSON contract and the viewer in step when either changes.
+
+`site/` is the marketing landing page: plain HTML, CSS and one script, with no build step. It and `web/` deploy as two separate Vercel projects (Root Directory `site` and `web`). Links to the viewer carry `data-viewer` and must share one URL, and the viewer opens its labelled fictional sample at `?sample`. Design: `docs/superpowers/specs/2026-12-01-landing-page-design.md`.
 
 ## Invariants
 

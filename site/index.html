@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PatchBot — know which vulnerable npm dependencies to review first</title>
+  <meta name="description" content="PatchBot scans your npm project's installed dependencies for known vulnerabilities and explains each finding: how the package got in, whether your code imports it, and why it is ranked where it is. Runs locally.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#main">PatchBot</a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">For npm projects · Runs on your machine</p>
+        <h1>Know which vulnerable dependencies to review first.</h1>
+        <p class="lead">PatchBot finds known vulnerabilities in your npm project's installed dependencies and explains each one: how the package got into your project, whether your code imports it, and why it sits where it does in the review queue.</p>
+        <div class="cta">
+          <a class="btn primary" data-viewer href="https://VIEWER_URL/?sample">See a sample report</a>
+          <a class="btn" href="#install">Install</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+        <p class="note">No sign-up. The sample uses fictional packages and opens in the browser viewer.</p>
+      </div>
+      <figure class="shot hero-shot">
+        <img src="assets/viewer-findings.png" width="1280" height="1000" alt="PatchBot report viewer showing a complete scan: coverage counts, a manual-review group and a review queue of findings with their dependency chains and import evidence.">
+      </figure>
+    </section>
+
+    <section class="band" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">A severity score isn't a review plan.</h2>
+        <p class="lead">Severity alone doesn't tell you how a package entered your project, whether it ships to production, or whether your code uses it. PatchBot puts that evidence next to every advisory.</p>
+        <div class="versus">
+          <div class="card">
+            <h3>A typical advisory line</h3>
+            <pre class="terminal small">demo-parser  2.0.0  high  DEMO-PARSER-2</pre>
+            <p class="muted">Which one is it? Where is it used? Is it urgent?</p>
+          </div>
+          <div class="card accent">
+            <h3>The same finding in PatchBot</h3>
+            <dl class="facts">
+              <dt>Introduced through</dt><dd>your project → demo-parent@1.0.0 → demo-parser@2.0.0</dd>
+              <dt>Context</dt><dd>transitive · production</dd>
+              <dt>Import evidence</dt><dd>not detected in scanned files</dd>
+              <dt>Why high</dt><dd>High advisory severity on a production path. A missing direct import doesn't rule out use by its parent package.</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="note">Example from PatchBot's built-in demo, which uses fictional packages and advisories.</p>
+      </div>
+    </section>
+
+    <section id="how" class="wrap" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <figure class="diagram">
+        <svg viewBox="0 0 960 200" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">PatchBot pipeline</title>
+          <desc id="diagram-desc">Your npm project is scanned locally for its installed dependency graph and import evidence. Only package names and exact versions are sent to OSV. The result is a prioritized report in the terminal, as JSON, or in the browser viewer.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g class="d-box"><rect x="10" y="40" width="190" height="110" rx="12"/><text x="105" y="85">Your npm project</text><text class="d-sub" x="105" y="110">package-lock.json</text><text class="d-sub" x="105" y="130">node_modules · source</text></g>
+          <g class="d-box local"><rect x="260" y="40" width="190" height="110" rx="12"/><text x="355" y="85">Local scan</text><text class="d-sub" x="355" y="110">dependency graph</text><text class="d-sub" x="355" y="130">import evidence</text></g>
+          <g class="d-box"><rect x="510" y="40" width="190" height="110" rx="12"/><text x="605" y="85">OSV lookup</text><text class="d-sub" x="605" y="110">package names +</text><text class="d-sub" x="605" y="130">exact versions only</text></g>
+          <g class="d-box result"><rect x="760" y="40" width="190" height="110" rx="12"/><text x="855" y="85">Prioritized report</text><text class="d-sub" x="855" y="110">terminal · JSON</text><text class="d-sub" x="855" y="130">browser viewer</text></g>
+          <g class="d-line"><line x1="204" y1="95" x2="254" y2="95" marker-end="url(#arrow)"/><line x1="454" y1="95" x2="504" y2="95" marker-end="url(#arrow)"/><line x1="704" y1="95" x2="754" y2="95" marker-end="url(#arrow)"/></g>
+          <text class="d-sub" x="355" y="185">stays on your machine</text>
+        </svg>
+      </figure>
+      <ol class="steps">
+        <li><strong>Validate the project.</strong> Checks for a supported npm project with dependencies already installed.</li>
+        <li><strong>Inspect installed dependencies.</strong> Collects exact versions, dependency relationships, and production/development paths.</li>
+        <li><strong>Collect source evidence.</strong> Finds supported static imports, re-exports and literal <code>require()</code> calls, with file names and line numbers.</li>
+        <li><strong>Look up known vulnerabilities.</strong> Queries OSV for the installed package versions and fetches advisory details.</li>
+        <li><strong>Explain review priorities.</strong> Applies explicit rules and reports every finding with its reasons and limitations.</li>
+      </ol>
+    </section>
+
+    <section id="features" class="band" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What you get</h2>
+        <ul class="features">
+          <li class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M5 8.5v2a4 4 0 0 0 4 4h0.5M19 8.5v2a4 4 0 0 1-4 4h-0.5"/></svg>
+            <h3>See how it got in</h3>
+            <p>Direct or transitive, with a readable dependency path from your project to the vulnerable package.</p>
+          </li>
+          <li class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+            <h3>Production or development</h3>
+            <p>Know whether a package reaches production, development tooling, or both. Mixed use is never labelled development-only.</p>
+          </li>
+          <li class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+            <h3>Import evidence</h3>
+            <p>Supported static imports and <code>require()</code> calls, with file names and line numbers.</p>
+          </li>
+          <li class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18.5" cy="16.5" r="2.5"/></svg>
+            <h3>Explained priorities</h3>
+            <p>Deterministic review order with the rule IDs, reasons, and limitations behind every ranking.</p>
+          </li>
+          <li class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 12h4"/></svg>
+            <h3>Compare scans</h3>
+            <p>See new, remaining, and resolved findings between two reports. An incomplete lookup is never counted as resolved.</p>
+          </li>
+          <li class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <h3>Local by design</h3>
+            <p>Source analysis runs on your machine. OSV receives only package names and exact versions.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="demo" class="wrap" aria-labelledby="demo-title">
+      <h2 id="demo-title">See it in action</h2>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/viewer-detail.png" width="1280" height="800" loading="lazy" alt="Finding detail for a transitive dependency: dependency path through its parent package, installed location, fixed version, import evidence, and the reasons for its high priority.">
+          <figcaption>Every finding explains its path, its evidence, and why it got its priority.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/viewer-compare.png" width="1280" height="947" loading="lazy" alt="Comparison of two scans where the newer lookup was incomplete: five findings are shown as cannot confirm resolved rather than resolved.">
+          <figcaption>Compare two scans. Missing findings from an incomplete scan are flagged, not celebrated.</figcaption>
+        </figure>
+      </div>
+      <figure class="term-figure">
+        <pre class="terminal" tabindex="0" aria-label="Terminal output of a PatchBot scan"><span class="prompt">$</span> patchbot scan .
+PatchBot — complete
+Target: ./demo-project
+Inventory: installed npm dependencies
+Rules: prototype-v1
+Coverage: 7 packages, 7 queried versions, 2 source files; 0 failed lookups, 0 unqueryable packages, 0 extraneous packages
+
+[manual_review] @demo/scoped@1.0.0 — DEMO-UNKNOWN
+  Advisory severity: unknown
+  Dependency path: . -> node_modules/@demo/scoped
+  Import evidence: detected
+    src/server.ts:2 (import, type-only=false)
+  Reason: Severity is missing or unsupported; manual review is required.
+  Rules: SEVERITY_UNKNOWN, PRODUCTION_IMPORT
+
+[high] demo-parser@2.0.0 — DEMO-PARSER-2
+  Advisory severity: high
+  Dependency path: . -> node_modules/demo-parent -> node_modules/demo-parent/node_modules/demo-parser
+  Import evidence: not_detected_in_scanned_files
+  Reason: This is a transitive dependency; a missing direct import does not rule out use by its parent package.
+  Advisory fixed boundary (SEMVER): 2.0.1; review compatibility before upgrading
+…</pre>
+        <figcaption>Excerpt from the built-in demo (<code>make demo</code>), which uses fictional packages and advisories.</figcaption>
+      </figure>
+    </section>
+
+    <section id="privacy" class="band" aria-labelledby="privacy-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="privacy-title">Your code stays on your machine.</h2>
+          <p class="lead">PatchBot is a command-line tool, not a hosted service.</p>
+        </div>
+        <ul class="checks">
+          <li>Dependency and source analysis run locally. Your project's code is never executed.</li>
+          <li>OSV receives only package names, the npm ecosystem, and exact versions. No source code is sent.</li>
+          <li>The browser viewer reads saved reports locally and uploads nothing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install" class="wrap" aria-labelledby="install-title">
+      <h2 id="install-title">Install and run your first scan</h2>
+      <p>You need <strong>Go 1.25+</strong>, <strong>Node.js 24+</strong> with npm, <code>make</code>, and a POSIX shell. The project you scan needs a <code>package.json</code>, an npm <code>package-lock.json</code> (version 2 or 3), and its dependencies installed in <code>node_modules</code>.</p>
+      <ol class="install">
+        <li>
+          <h3>Install</h3>
+          <pre class="terminal" tabindex="0" aria-label="Install commands">git clone https://github.com/jj12-15vd/patchbot.git
+cd patchbot
+make setup
+make install</pre>
+          <p class="muted">If <code>patchbot</code> isn't found, add <code>export PATH="$HOME/.local/bin:$PATH"</code> to your shell configuration and open a new terminal.</p>
+        </li>
+        <li>
+          <h3>Scan your project</h3>
+          <pre class="terminal" tabindex="0" aria-label="Scan commands">cd /path/to/your-npm-project
+patchbot scan .
+patchbot scan --format json . > report.json</pre>
+        </li>
+        <li>
+          <h3>Explore the report</h3>
+          <p>Open <code>report.json</code> in the <a data-viewer href="https://VIEWER_URL/">browser viewer</a> to filter findings and compare scans.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="limits" class="band" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 id="limits-title">What PatchBot doesn't do (yet)</h2>
+        <p>PatchBot is a prototype. It provides evidence for review. It does not patch dependencies or decide whether a vulnerability is exploitable.</p>
+        <ul class="limits">
+          <li>One npm project at a time. Workspaces, Yarn, pnpm and other ecosystems aren't supported.</li>
+          <li>Review priorities are a heuristic, not a measured probability of exploitation.</li>
+          <li>An import doesn't prove that vulnerable code runs, and a missing import doesn't prove safety.</li>
+          <li>Dynamic loading and unresolved imports are reported as coverage limitations.</li>
+          <li>No automatic patching, dashboard, scheduled monitoring, or CI integration.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap" aria-labelledby="contact-title">
+      <div class="two-col">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p class="lead">Questions, feedback, or want to try PatchBot with your team? Send a message.</p>
+          <p class="note">Messages are delivered by <a href="https://formspree.io">Formspree</a>, a form-handling service, to the PatchBot maintainer.</p>
+        </div>
+        <form class="card contact" action="https://formspree.io/f/xoedgaov" method="POST">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap nav">
+      <span>PatchBot · a local CLI prototype for npm dependency review</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/jj12-15vd/patchbot">GitHub</a>
+        <a data-viewer href="https://VIEWER_URL/">Report viewer</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
