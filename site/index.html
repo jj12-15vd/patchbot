@@ -18,6 +18,7 @@
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
+        <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -218,9 +219,56 @@ patchbot scan --format json . > report.json</pre>
           <li>Review priorities are a heuristic, not a measured probability of exploitation.</li>
           <li>An import doesn't prove that vulnerable code runs, and a missing import doesn't prove safety.</li>
           <li>Dynamic loading and unresolved imports are reported as coverage limitations.</li>
-          <li>No automatic patching, dashboard, scheduled monitoring, or CI integration.</li>
+          <li>No automatic patching, dashboard, scheduled monitoring, or CI integration yet. Agent-assisted patching is planned: see <a href="#pricing">Pricing</a>.</li>
         </ul>
       </div>
+    </section>
+
+    <section id="pricing" class="wrap" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Pricing</h2>
+      <p class="lead">Bring your own AI. Your agent uses your Claude or OpenAI key with any model it supports. PatchBot never charges for model access. It gives your agent the evidence and checks its work.</p>
+      <ul class="features pricing">
+        <li class="card">
+          <h3>Solo</h3>
+          <p class="price">Free</p>
+          <p class="tag">Available now. AI toolkit planned.</p>
+          <ul class="checks">
+            <li>CLI scans with dependency paths and import evidence</li>
+            <li>Explained review priorities</li>
+            <li>Browser viewer and scan comparison</li>
+            <li>Planned: connect your own AI agent with your own Claude or OpenAI API key. It uses PatchBot to scan, read a finding's fix, patch, and rescan.</li>
+          </ul>
+          <a class="btn" href="#install">Install</a>
+        </li>
+        <li class="card accent">
+          <h3>Team</h3>
+          <p class="price">₱1,250 <span>per team / month</span></p>
+          <p class="tag">Planned</p>
+          <ul class="checks">
+            <li>Everything in Solo</li>
+            <li>Agent runs on new CVEs, on a schedule, or on lockfile changes, in your own CI</li>
+            <li>Fixes upgrade bots can't make, such as major version bumps that need code changes</li>
+            <li>Every fix rescanned and opened as a pull request for review. An incomplete rescan is never reported as fixed.</li>
+            <li>Shared org key vault with spend caps and per-task model routing</li>
+            <li>Patch policies, such as patch and minor bumps only</li>
+            <li>Scan history across repositories</li>
+          </ul>
+          <a class="btn primary" href="#contact">Join the waitlist</a>
+        </li>
+        <li class="card">
+          <h3>Enterprise</h3>
+          <p class="price">Custom</p>
+          <p class="tag">Planned</p>
+          <ul class="checks">
+            <li>Everything in Team</li>
+            <li>AWS Bedrock, Google Vertex AI, and Azure OpenAI endpoints</li>
+            <li>Zero Data Retention enforcement</li>
+            <li>SSO, audit logs, and self-hosted runners</li>
+          </ul>
+          <a class="btn" href="#contact">Talk to us</a>
+        </li>
+      </ul>
+      <p class="note">PatchBot itself still sends no source code anywhere. When your agent patches, it sends code only to the model provider you choose, under your own key and terms.</p>
     </section>
 
     <section id="contact" class="wrap" aria-labelledby="contact-title">
