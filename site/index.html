@@ -213,13 +213,13 @@ patchbot scan --format json . > report.json</pre>
     <section id="limits" class="band" aria-labelledby="limits-title">
       <div class="wrap">
         <h2 id="limits-title">What PatchBot doesn't do (yet)</h2>
-        <p>PatchBot is a prototype. It provides evidence for review. It does not patch dependencies or decide whether a vulnerability is exploitable.</p>
+        <p>PatchBot is a prototype. It provides evidence for review. PatchBot itself does not patch dependencies or decide whether a vulnerability is exploitable.</p>
         <ul class="limits">
           <li>One npm project at a time. Workspaces, Yarn, pnpm and other ecosystems aren't supported.</li>
           <li>Review priorities are a heuristic, not a measured probability of exploitation.</li>
           <li>An import doesn't prove that vulnerable code runs, and a missing import doesn't prove safety.</li>
           <li>Dynamic loading and unresolved imports are reported as coverage limitations.</li>
-          <li>No automatic patching, dashboard, scheduled monitoring, or CI integration yet. Agent-assisted patching is planned: see <a href="#pricing">Pricing</a>.</li>
+          <li>PatchBot never changes your code on its own. Fixes come from your own AI agent and are opened for your review: see <a href="#pricing">Pricing</a>.</li>
         </ul>
       </div>
     </section>
@@ -231,19 +231,17 @@ patchbot scan --format json . > report.json</pre>
         <li class="card">
           <h3>Solo</h3>
           <p class="price">Free</p>
-          <p class="tag">Available now. AI toolkit planned.</p>
           <ul class="checks">
             <li>CLI scans with dependency paths and import evidence</li>
             <li>Explained review priorities</li>
             <li>Browser viewer and scan comparison</li>
-            <li>Planned: connect your own AI agent with your own Claude or OpenAI API key. It uses PatchBot to scan, read a finding's fix, patch, and rescan.</li>
+            <li>Connect your own AI agent with your own Claude or OpenAI API key. It uses PatchBot to scan, read a finding's fix, patch, and rescan.</li>
           </ul>
           <a class="btn" href="#install">Install</a>
         </li>
         <li class="card accent">
           <h3>Team</h3>
           <p class="price">₱1,250 <span>per team / month</span></p>
-          <p class="tag">Planned</p>
           <ul class="checks">
             <li>Everything in Solo</li>
             <li>Agent runs on new CVEs, on a schedule, or on lockfile changes, in your own CI</li>
@@ -258,7 +256,6 @@ patchbot scan --format json . > report.json</pre>
         <li class="card">
           <h3>Enterprise</h3>
           <p class="price">Custom</p>
-          <p class="tag">Planned</p>
           <ul class="checks">
             <li>Everything in Team</li>
             <li>AWS Bedrock, Google Vertex AI, and Azure OpenAI endpoints</li>
