@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "rules_version": "prototype-v1",
+  "scanned_at": "2026-12-01T09:00:00Z",
+  "target": "demo-project",
+  "status": "complete",
+  "analysis": {
+    "schema_version": 1,
+    "inventory_mode": "installed",
+    "stages": {
+      "dependencies": {
+        "status": "complete"
+      },
+      "source": {
+        "status": "complete"
+      },
+      "vulnerabilities": {
+        "status": "complete"
+      }
+    },
+    "packages": [
+      {
+        "id": "node_modules/@demo/scoped",
+        "name": "@demo/scoped",
+        "version": "1.0.0",
+        "location": "node_modules/@demo/scoped",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/@demo/scoped"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-build-tool",
+        "name": "demo-build-tool",
+        "version": "1.0.0",
+        "location": "node_modules/demo-build-tool",
+        "direct": true,
+        "context": {
+          "production": false,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-build-tool"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-parent",
+        "name": "demo-parent",
+        "version": "1.0.0",
+        "location": "node_modules/demo-parent",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parent"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-parent/node_modules/demo-parser",
+        "name": "demo-parser",
+        "version": "2.0.0",
+        "location": "node_modules/demo-parent/node_modules/demo-parser",
+        "direct": false,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parent",
+          "node_modules/demo-parent/node_modules/demo-parser"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-parser",
+        "name": "demo-parser",
+        "version": "1.0.0",
+        "location": "node_modules/demo-parser",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parser"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "version": "1.0.0",
+        "location": "node_modules/demo-shared",
+        "direct": false,
+        "context": {
+          "production": true,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-build-tool",
+          "node_modules/demo-shared"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-types",
+        "name": "demo-types",
+        "version": "1.0.0",
+        "location": "node_modules/demo-types",
+        "direct": true,
+        "context": {
+          "production": false,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-types"
+        ],
+        "queryable": true
+      }
+    ],
+    "edges": [
+      {
+        "from": ".",
+        "to": "node_modules/@demo/scoped",
+        "name": "@demo/scoped",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-build-tool",
+        "name": "demo-build-tool",
+        "type": "dev",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-parent",
+        "name": "demo-parent",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-parser",
+        "name": "demo-parser",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-types",
+        "name": "demo-types",
+        "type": "dev",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-build-tool",
+        "to": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-parent",
+        "to": "node_modules/demo-parent/node_modules/demo-parser",
+        "name": "demo-parser",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-parent",
+        "to": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-parser",
+        "to": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "type": "prod",
+        "valid": true
+      }
+    ],
+    "imports": [
+      {
+        "specifier": "demo-build-tool",
+        "package_name": "demo-build-tool",
+        "node_id": "node_modules/demo-build-tool",
+        "file": "src/build.js",
+        "line": 1,
+        "kind": "require",
+        "type_only": false
+      },
+      {
+        "specifier": "demo-parser",
+        "package_name": "demo-parser",
+        "node_id": "node_modules/demo-parser",
+        "file": "src/server.ts",
+        "line": 1,
+        "kind": "import",
+        "type_only": false
+      },
+      {
+        "specifier": "@demo/scoped/tool",
+        "package_name": "@demo/scoped",
+        "node_id": "node_modules/@demo/scoped",
+        "file": "src/server.ts",
+        "line": 2,
+        "kind": "import",
+        "type_only": false
+      },
+      {
+        "specifier": "demo-types",
+        "package_name": "demo-types",
+        "node_id": "node_modules/demo-types",
+        "file": "src/server.ts",
+        "line": 3,
+        "kind": "import",
+        "type_only": true
+      },
+      {
+        "specifier": "demo-types",
+        "package_name": "demo-types",
+        "node_id": "node_modules/demo-types",
+        "file": "src/server.ts",
+        "line": 4,
+        "kind": "reexport",
+        "type_only": true
+      }
+    ],
+    "coverage": {
+      "packages": 7,
+      "extraneous": 0,
+      "unqueryable": 0,
+      "scanned_files": 2,
+      "skipped_files": 3,
+      "queried_versions": 7,
+      "failed_queries": 0,
+      "withdrawn_advisories": 0
+    },
+    "warnings": []
+  },
+  "findings": [
+    {
+      "package": {
+        "id": "node_modules/@demo/scoped",
+        "name": "@demo/scoped",
+        "version": "1.0.0",
+        "location": "node_modules/@demo/scoped",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/@demo/scoped"
+        ],
+        "queryable": true
+      },
+      "advisory": {
+        "id": "DEMO-UNKNOWN",
+        "aliases": [],
+        "summary": "Fictional demonstration advisory; not a real vulnerability.",
+        "severity": "unknown",
+        "severity_evidence": [],
+        "affected": [
+          {
+            "name": "@demo/scoped",
+            "ecosystem": "npm",
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  }
+                ]
+              }
+            ],
+            "versions": null
+          }
+        ],
+        "references": []
+      },
+      "import_state": "detected",
+      "imports": [
+        {
+          "specifier": "@demo/scoped/tool",
+          "package_name": "@demo/scoped",
+          "node_id": "node_modules/@demo/scoped",
+          "file": "src/server.ts",
+          "line": 2,
+          "kind": "import",
+          "type_only": false
+        }
+      ],
+      "affected_function_reachability": "unknown",
+      "priority": "manual_review",
+      "context_order": 0,
+      "rule_ids": [
+        "SEVERITY_UNKNOWN",
+        "PRODUCTION_IMPORT"
+      ],
+      "reasons": [
+        "Severity is missing or unsupported; manual review is required.",
+        "A production dependency path and a static runtime import were detected; review first within its severity band."
+      ],
+      "limitations": [
+        "An import does not prove that affected code executes; missing imports do not prove safety.",
+        "Source analysis covers application files only, not execution inside dependencies."
+      ]
+    },
+    {
+      "package": {
+        "id": "node_modules/demo-parser",
+        "name": "demo-parser",
+        "version": "1.0.0",
+        "location": "node_modules/demo-parser",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parser"
+        ],
+        "queryable": true
+      },
+      "advisory": {
+        "id": "DEMO-PARSER-1",
+        "aliases": [],
+        "summary": "Fictional demonstration advisory; not a real vulnerability.",
+        "severity": "high",
+        "severity_evidence": [
+          {
+            "type": "label",
+            "value": "HIGH",
+            "source": "advisory.database_specific.severity"
+          }
+        ],
+        "affected": [
+          {
+            "name": "demo-parser",
+            "ecosystem": "npm",
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "fixed": "1.0.1"
+                  }
+                ]
+              }
+            ],
+            "versions": null
+          }
+        ],
+        "references": []
+      },
+      "import_state": "detected",
+      "imports": [
+        {
+          "specifier": "demo-parser",
+          "package_name": "demo-parser",
+          "node_id": "node_modules/demo-parser",
+          "file": "src/server.ts",
+          "line": 1,
+          "kind": "import",
+          "type_only": false
+        }
+      ],
+      "affected_function_reachability": "unknown",
+      "priority": "high",
+      "context_order": 0,
+      "rule_ids": [
+        "SEVERITY_HIGH",
+        "PRODUCTION_IMPORT"
+      ],
+      "reasons": [
+        "High or critical advisory severity requires high review priority, including development tooling.",
+        "A production dependency path and a static runtime import were detected; review first within its severity band."
+      ],
+      "limitations": [
+        "An import does not prove that affected code executes; missing imports do not prove safety.",
+        "Source analysis covers application files only, not execution inside dependencies."
+      ]
+    },
+    {
+      "package": {
+        "id": "node_modules/demo-parent/node_modules/demo-parser",
+        "name": "demo-parser",
+        "version": "2.0.0",
+        "location": "node_modules/demo-parent/node_modules/demo-parser",
+        "direct": false,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parent",
+          "node_modules/demo-parent/node_modules/demo-parser"
+        ],
+        "queryable": true
+      },
+      "advisory": {
+        "id": "DEMO-PARSER-2",
+        "aliases": [],
+        "summary": "Fictional demonstration advisory; not a real vulnerability.",
+        "severity": "high",
+        "severity_evidence": [
+          {
+            "type": "label",
+            "value": "HIGH",
+            "source": "advisory.database_specific.severity"
+          }
+        ],
+        "affected": [
+          {
+            "name": "demo-parser",
+            "ecosystem": "npm",
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "fixed": "2.0.1"
+                  }
+                ]
+              }
+            ],
+            "versions": null
+          }
+        ],
+        "references": []
+      },
+      "import_state": "not_detected_in_scanned_files",
+      "imports": [],
+      "affected_function_reachability": "unknown",
+      "priority": "high",
+      "context_order": 1,
+      "rule_ids": [
+        "SEVERITY_HIGH",
+        "PRODUCTION_PATH"
+      ],
+      "reasons": [
+        "High or critical advisory severity requires high review priority, including development tooling.",
+        "A production dependency path exists; affected-function execution remains unknown.",
+        "This is a transitive dependency; a missing direct import does not rule out use by its parent package."
+      ],
+      "limitations": [
+        "An import does not prove that affected code executes; missing imports do not prove safety.",
+        "Source analysis covers application files only, not execution inside dependencies."
+      ]
+    },
+    {
+      "package": {
+        "id": "node_modules/demo-build-tool",
+        "name": "demo-build-tool",
+        "version": "1.0.0",
+        "location": "node_modules/demo-build-tool",
+        "direct": true,
+        "context": {
+          "production": false,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-build-tool"
+        ],
+        "queryable": true
+      },
+      "advisory": {
+        "id": "DEMO-BUILD",
+        "aliases": [],
+        "summary": "Fictional demonstration advisory; not a real vulnerability.",
+        "severity": "high",
+        "severity_evidence": [
+          {
+            "type": "label",
+            "value": "HIGH",
+            "source": "advisory.database_specific.severity"
+          }
+        ],
+        "affected": [
+          {
+            "name": "demo-build-tool",
+            "ecosystem": "npm",
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  }
+                ]
+              }
+            ],
+            "versions": null
+          }
+        ],
+        "references": []
+      },
+      "import_state": "detected",
+      "imports": [
+        {
+          "specifier": "demo-build-tool",
+          "package_name": "demo-build-tool",
+          "node_id": "node_modules/demo-build-tool",
+          "file": "src/build.js",
+          "line": 1,
+          "kind": "require",
+          "type_only": false
+        }
+      ],
+      "affected_function_reachability": "unknown",
+      "priority": "high",
+      "context_order": 2,
+      "rule_ids": [
+        "SEVERITY_HIGH",
+        "DEVELOPMENT_PATH"
+      ],
+      "reasons": [
+        "High or critical advisory severity requires high review priority, including development tooling.",
+        "Dependency paths are development-only; build and CI exposure still need review."
+      ],
+      "limitations": [
+        "An import does not prove that affected code executes; missing imports do not prove safety.",
+        "Source analysis covers application files only, not execution inside dependencies."
+      ]
+    },
+    {
+      "package": {
+        "id": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "version": "1.0.0",
+        "location": "node_modules/demo-shared",
+        "direct": false,
+        "context": {
+          "production": true,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-build-tool",
+          "node_modules/demo-shared"
+        ],
+        "queryable": true
+      },
+      "advisory": {
+        "id": "DEMO-SHARED",
+        "aliases": [],
+        "summary": "Fictional demonstration advisory; not a real vulnerability.",
+        "severity": "medium",
+        "severity_evidence": [
+          {
+            "type": "label",
+            "value": "MODERATE",
+            "source": "advisory.database_specific.severity"
+          }
+        ],
+        "affected": [
+          {
+            "name": "demo-shared",
+            "ecosystem": "npm",
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [
+                  {
+                    "introduced": "0"
+                  }
+                ]
+              }
+            ],
+            "versions": null
+          }
+        ],
+        "references": []
+      },
+      "import_state": "not_detected_in_scanned_files",
+      "imports": [],
+      "affected_function_reachability": "unknown",
+      "priority": "review",
+      "context_order": 1,
+      "rule_ids": [
+        "SEVERITY_REVIEW",
+        "PRODUCTION_PATH"
+      ],
+      "reasons": [
+        "Known advisory severity places this finding in the review queue.",
+        "A production dependency path exists; affected-function execution remains unknown.",
+        "This is a transitive dependency; a missing direct import does not rule out use by its parent package."
+      ],
+      "limitations": [
+        "An import does not prove that affected code executes; missing imports do not prove safety.",
+        "Source analysis covers application files only, not execution inside dependencies."
+      ]
+    }
+  ],
+  "errors": []
+}

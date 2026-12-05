@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "rules_version": "prototype-v1",
+  "scanned_at": "2026-12-03T09:00:00Z",
+  "target": "demo-project",
+  "status": "partial",
+  "analysis": {
+    "schema_version": 1,
+    "inventory_mode": "installed",
+    "stages": {
+      "dependencies": {
+        "status": "complete"
+      },
+      "source": {
+        "status": "complete"
+      },
+      "vulnerabilities": {
+        "status": "partial"
+      }
+    },
+    "packages": [
+      {
+        "id": "node_modules/@demo/scoped",
+        "name": "@demo/scoped",
+        "version": "1.0.0",
+        "location": "node_modules/@demo/scoped",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/@demo/scoped"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-build-tool",
+        "name": "demo-build-tool",
+        "version": "1.0.0",
+        "location": "node_modules/demo-build-tool",
+        "direct": true,
+        "context": {
+          "production": false,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-build-tool"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-parent",
+        "name": "demo-parent",
+        "version": "1.0.0",
+        "location": "node_modules/demo-parent",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parent"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-parent/node_modules/demo-parser",
+        "name": "demo-parser",
+        "version": "2.0.0",
+        "location": "node_modules/demo-parent/node_modules/demo-parser",
+        "direct": false,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parent",
+          "node_modules/demo-parent/node_modules/demo-parser"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-parser",
+        "name": "demo-parser",
+        "version": "1.0.0",
+        "location": "node_modules/demo-parser",
+        "direct": true,
+        "context": {
+          "production": true,
+          "development": false,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-parser"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "version": "1.0.0",
+        "location": "node_modules/demo-shared",
+        "direct": false,
+        "context": {
+          "production": true,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-build-tool",
+          "node_modules/demo-shared"
+        ],
+        "queryable": true
+      },
+      {
+        "id": "node_modules/demo-types",
+        "name": "demo-types",
+        "version": "1.0.0",
+        "location": "node_modules/demo-types",
+        "direct": true,
+        "context": {
+          "production": false,
+          "development": true,
+          "optional": false,
+          "peer": false,
+          "unknown": false
+        },
+        "dependency_path": [
+          ".",
+          "node_modules/demo-types"
+        ],
+        "queryable": true
+      }
+    ],
+    "edges": [
+      {
+        "from": ".",
+        "to": "node_modules/@demo/scoped",
+        "name": "@demo/scoped",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-build-tool",
+        "name": "demo-build-tool",
+        "type": "dev",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-parent",
+        "name": "demo-parent",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-parser",
+        "name": "demo-parser",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": ".",
+        "to": "node_modules/demo-types",
+        "name": "demo-types",
+        "type": "dev",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-build-tool",
+        "to": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-parent",
+        "to": "node_modules/demo-parent/node_modules/demo-parser",
+        "name": "demo-parser",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-parent",
+        "to": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "type": "prod",
+        "valid": true
+      },
+      {
+        "from": "node_modules/demo-parser",
+        "to": "node_modules/demo-shared",
+        "name": "demo-shared",
+        "type": "prod",
+        "valid": true
+      }
+    ],
+    "imports": [
+      {
+        "specifier": "demo-build-tool",
+        "package_name": "demo-build-tool",
+        "node_id": "node_modules/demo-build-tool",
+        "file": "src/build.js",
+        "line": 1,
+        "kind": "require",
+        "type_only": false
+      },
+      {
+        "specifier": "demo-parser",
+        "package_name": "demo-parser",
+        "node_id": "node_modules/demo-parser",
+        "file": "src/server.ts",
+        "line": 1,
+        "kind": "import",
+        "type_only": false
+      },
+      {
+        "specifier": "@demo/scoped/tool",
+        "package_name": "@demo/scoped",
+        "node_id": "node_modules/@demo/scoped",
+        "file": "src/server.ts",
+        "line": 2,
+        "kind": "import",
+        "type_only": false
+      },
+      {
+        "specifier": "demo-types",
+        "package_name": "demo-types",
+        "node_id": "node_modules/demo-types",
+        "file": "src/server.ts",
+        "line": 3,
+        "kind": "import",
+        "type_only": true
+      },
+      {
+        "specifier": "demo-types",
+        "package_name": "demo-types",
+        "node_id": "node_modules/demo-types",
+        "file": "src/server.ts",
+        "line": 4,
+        "kind": "reexport",
+        "type_only": true
+      }
+    ],
+    "coverage": {
+      "packages": 7,
+      "extraneous": 0,
+      "unqueryable": 0,
+      "scanned_files": 2,
+      "skipped_files": 3,
+      "queried_versions": 7,
+      "failed_queries": 7,
+      "withdrawn_advisories": 0
+    },
+    "warnings": []
+  },
+  "findings": [],
+  "errors": [
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "@demo/scoped@1.0.0: OSV HTTP 503 after bounded retries"
+    },
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "demo-build-tool@1.0.0: OSV HTTP 503 after bounded retries"
+    },
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "demo-parent@1.0.0: OSV HTTP 503 after bounded retries"
+    },
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "demo-parser@1.0.0: OSV HTTP 503 after bounded retries"
+    },
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "demo-parser@2.0.0: OSV HTTP 503 after bounded retries"
+    },
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "demo-shared@1.0.0: OSV HTTP 503 after bounded retries"
+    },
+    {
+      "stage": "vulnerabilities",
+      "code": "OSV_LOOKUP",
+      "message": "demo-types@1.0.0: OSV HTTP 503 after bounded retries"
+    }
+  ]
+}
