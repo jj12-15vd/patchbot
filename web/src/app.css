@@ -47,3 +47,8 @@ ul.warnings > li { border: 1px solid var(--line); border-radius: 6px; padding: .
 ul.warnings summary { cursor: pointer; }
 ul.raw { margin: .5rem 0 0; }
 ul.summary { display: flex; gap: 1.5rem; list-style: none; padding: 0; font-weight: 600; }
+ul.tree { list-style: none; margin: 0; padding-left: 1.25rem; border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+ul.tree-root { padding-left: 0; border-left: 0; }
+ul.tree li { margin: .15rem 0; }
+ul.tree summary { cursor: pointer; }
+.tree-name { font-family: ui-monospace, monospace; }

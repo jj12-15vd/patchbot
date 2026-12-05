@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Compare } from './components/Compare';
+import { DependencyTree } from './components/DependencyTree';
 import { Findings } from './components/Findings';
 import { StatusBanner } from './components/StatusBanner';
 import { Warnings } from './components/Warnings';
@@ -56,6 +57,7 @@ export default function App({ search = window.location.search }: { search?: stri
               <StatusBanner report={report} />
               <Warnings errors={report.errors} warnings={report.analysis.warnings} />
               <Findings report={report} />
+              <DependencyTree report={report} />
             </>
           )}
         </>

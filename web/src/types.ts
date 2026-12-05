@@ -17,6 +17,8 @@ export interface Package {
   context: DependencyContext; dependency_path: string[] | null; queryable: boolean;
 }
 
+export interface Edge { from: string; to: string; name: string; type: string; valid: boolean; error?: string }
+
 export interface Import {
   specifier: string; package_name: string; node_id: string; file: string; line: number;
   kind: string; type_only: boolean;
@@ -29,7 +31,7 @@ export interface Coverage {
 
 export interface Analysis {
   schema_version: number; inventory_mode: string; stages: Record<string, Stage> | null;
-  packages: Package[] | null; coverage: Coverage; warnings: Warning[] | null;
+  packages: Package[] | null; edges?: Edge[] | null; coverage: Coverage; warnings: Warning[] | null;
 }
 
 export interface SeverityEvidence { type: string; value: string; source: string }

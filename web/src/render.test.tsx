@@ -42,3 +42,10 @@ it('shows the sample button and no report by default', () => {
   expect(html).toContain('Load sample report');
   expect(html).not.toContain('Sample report with fictional packages');
 });
+
+it('renders the dependency tree with findings on their branches', () => {
+  const html = renderToStaticMarkup(<App search="?sample" />);
+  expect(html).toContain('Dependency tree');
+  expect(html).toMatch(/demo-parser@2\.0\.0<\/span><span> <span class="badge prio-high">DEMO-PARSER-2/);
+  expect(html).toContain('<span class="tree-name muted">demo-types@1.0.0</span>');
+});
